@@ -217,53 +217,14 @@
 
 </details>
 
-## 🛠️ 技术实现
+## 🤝 想二次开发？联系我
 
-写给想二次开发的朋友：
+本仓库只放构建产物，**没有源码**。如果你打算基于它做自己的版本——改界面、加功能、换成自己家宝宝的名字、移植到小程序或 App、做成幼儿园/月子中心内部工具——都可以直接找我，我按你的用途给你源码说明和改造建议。
 
-- **React 18 + Vite 5 + 原生 CSS**，无 UI 框架；三套主题全部走 CSS 变量（`src/theme.css`）。
-- 单页应用，35 个页面，底部 5 个 tab + 左侧频道栏。
-- 数据层 `src/lib/db.js`：单例 DB + `useSyncExternalStore`，localStorage 单键 `cub.db.v2`，带 v1 → v2 迁移。
-- 语音层 `src/lib/voice.js`：优先播放 `public/audio/*.mp3`（186 条离线音频），缺失时回退 `speechSynthesis`。
-- PWA：`manifest.webmanifest` + `sw.js`（页面网络优先，资源与音频缓存优先，改 `VERSION` 即清旧缓存）。
-- 单文件版：`vite-plugin-singlefile` 打出骨架，再由 `scripts/make-audio-single.mjs` 把 186 条 mp3 以 base64 注入，得到「双击即用、断网有声」的 7.4 MB 单文件。
-- 部署：GitHub Pages（`main` 分支根目录），无后端。
+- GitHub 私信：[@lizheng123456](https://github.com/lizheng123456)
+- 或者在 [Issues](https://github.com/lizheng123456/baby-workbuddy/issues) 里留言说明你的想法
 
-### 这个仓库里有什么
-
-```
-├── index.html                    入口
-├── assets/                       JS / CSS（构建产物）
-├── audio/                        186 条离线音频 + index.json 映射
-├── icons/                        PWA 图标
-├── sw.js                         Service Worker
-├── manifest.webmanifest
-├── screenshots/                  README 截图
-├── 人类幼崽成长记录-带音频.html     离线单文件版（7.4 MB，音频内嵌）
-├── 人类幼崽成长记录.html           离线单文件轻量版（768 KB，无音频）
-└── 人类幼崽成长记录-部署包.zip      dist 全量打包，方便自己托管
-```
-
-> ⚠️ 本仓库**只放构建产物**。源码在 `F:\AI_Work_Buddy\Baby_workbuddy`（含 `src/`、`scripts/`、`public/`），请不要在这里改代码，下次发布会覆盖。三个离线文件已在 `.gitignore` 里，不会被误推到线上。
-
-### 从源码发布
-
-```powershell
-cd F:\AI_Work_Buddy\Baby_workbuddy
-npm install
-npm run build                                        # → dist/
-npm run build -- --config vite.single.config.js      # → dist-single/
-node scripts\make-audio-single.mjs                   # → 带音频单文件
-```
-
-```powershell
-# 同步到本仓库（/MIR 镜像同步，/XF 保护本 README 与 .gitignore）
-robocopy F:\AI_Work_Buddy\Baby_workbuddy\dist F:\AI_Work_Buddy\Baby_export\baby-workbuddy /MIR /XD .git /XF README.md .nojekyll .gitignore
-cd F:\AI_Work_Buddy\Baby_export\baby-workbuddy
-git add -A; git commit -m "更新到 v2.0.x"; git push
-```
-
-> robocopy 退出码 0–7 都算成功；`/XF` 漏了会把本 README 删掉。改 `public/sw.js` 的 `VERSION` 才能让老用户换到新缓存。
+> 自己改的话请注意：本仓库是产物目录，在这里改代码下次发布会覆盖。
 
 ## ⚠️ 免责声明
 
