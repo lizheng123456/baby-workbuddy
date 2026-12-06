@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <title>人类幼崽成长记录</title>
+    <meta
+      name="description"
+      content="0-3 岁宝宝的一站式带娃工作台：喂养护理记录、生长曲线、疫苗、辅食，早教打卡、儿歌口语绘本故事，妈妈产后恢复与吸奶记录，数据全部保存在本机。"
+    />
+    <meta name="theme-color" content="#F4EFE2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="人类幼崽成长记录" />
+    <meta
+      property="og:description"
+      content="0-3 岁带娃工作台：喂养护理、生长曲线、疫苗、辅食、早教打卡、儿歌绘本故事、妈妈恢复与吸奶，数据只存在本机。"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="人类幼崽" />
+    <link rel="manifest" href="./manifest.webmanifest?v=3" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=3" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png?v=3" />
+    <script>
+      // 首屏前先定主题，避免刷新时闪一下粉色
+      try {
+        var raw = localStorage.getItem('cub.db.v2')
+        var t = 'forest'
+        if (raw) {
+          var db = JSON.parse(raw)
+          var lock = db.meta && db.meta.themeLock
+          var ui = (db.ui && db.ui.theme) || 'forest'
+          var gender = (db.baby && db.baby.gender) || 'girl'
+          t = lock ? ui : gender === 'boy' ? 'boy' : ui === 'forest' ? 'forest' : 'girl'
+        }
+        document.documentElement.dataset.theme = t
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', t === 'forest' ? '#F4EFE2' : t === 'boy' ? '#F7F1E7' : '#FAF2EC')
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-CZowtoPQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BWcCQ7ok.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
