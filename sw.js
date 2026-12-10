@@ -4,7 +4,7 @@
  * - 静态资源（assets / icons / audio，文件名带 hash 或固定）：缓存优先，没缓存再联网并顺手存下
  * - 换版本时清掉旧缓存（改下面的 VERSION 即可）
  */
-const VERSION = 'v2.0.2-20261211'
+const VERSION = 'v2.0.3-20261211'
 const CACHE = `cub-home-${VERSION}`
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png']
 
